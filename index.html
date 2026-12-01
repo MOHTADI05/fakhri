@@ -17,7 +17,8 @@
     <meta name="geo.region" content="FR-76" />
     <meta name="geo.placename" content="Le Petit-Quevilly" />
     <link rel="canonical" href="https://www.batikub.com/" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" href="/img/logo.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -28,10 +29,10 @@
       content="Construire • Rénover • Aménager • Embellir. Gros œuvre, maçonnerie, rénovation, enduits, carrelage et peinture. Bâtir l'avenir, solidifier la confiance."
     />
     <meta property="og:url" content="https://www.batikub.com/" />
-    <meta property="og:image" content="https://www.batikub.com/og-image.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="675" />
+    <meta property="og:image" content="https://www.batikub.com/img/batikub-logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="828" />
+    <meta property="og:image:height" content="600" />
     <meta property="og:image:alt" content="Bâtikub – Maçonnerie Générale" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bâtikub – Maçonnerie Générale à Le Petit-Quevilly" />
@@ -39,9 +40,8 @@
       name="twitter:description"
       content="Construire • Rénover • Aménager • Embellir. Maçonnerie générale à Le Petit-Quevilly. Bâtir l'avenir, solidifier la confiance."
     />
-    <meta name="twitter:image" content="https://www.batikub.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://www.batikub.com/img/batikub-logo.png" />
     <meta name="twitter:image:alt" content="Bâtikub – Maçonnerie Générale" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,10 +87,10 @@
           { "@type": "City", "name": "Le Petit-Quevilly" },
           { "@type": "City", "name": "Rouen" }
         ],
-        "logo": "https://www.batikub.com/favicon.svg",
+        "logo": "https://www.batikub.com/img/batikub-logo.png",
         "image": [
-          "https://www.batikub.com/og-image.jpg",
-          "https://www.batikub.com/favicon.svg"
+          "https://www.batikub.com/img/batikub-logo.png",
+          "https://www.batikub.com/img/logo.png"
         ]
       }
     </script>
@@ -106,16 +106,14 @@
     <header class="site-header" id="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#accueil" data-magnetic>
-          <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
-            <path class="mark-roof" d="M8 34 L32 10 L56 34" />
-            <path class="mark-wall" d="M16 34 V52 H48 V34" />
-            <path class="mark-blade" d="M34 38 L48 45 L43 52 L29 45 Z" />
-            <path class="mark-handle" d="M29 45 L20 55" />
-          </svg>
-          <span class="brand-text">
-            <span class="wordmark">Bâtikub</span>
-            <span class="brand-sub">Maçonnerie Générale</span>
-          </span>
+          <img
+            class="brand-logo"
+            src="/img/batikub-logo.png"
+            alt="Bâtikub – Maçonnerie Générale"
+            width="207"
+            height="150"
+            decoding="async"
+          />
         </a>
 
         <nav class="nav-pill" id="navigation" aria-label="Navigation principale">
@@ -617,7 +615,18 @@
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-top">
-          <h2 class="footer-title">Un projet en tête ? Demandez votre devis</h2>
+          <div class="footer-brand-block">
+            <img
+              class="footer-logo"
+              src="/img/batikub-logo.png"
+              alt="Bâtikub – Maçonnerie Générale"
+              width="207"
+              height="150"
+              loading="lazy"
+              decoding="async"
+            />
+            <h2 class="footer-title">Un projet en tête ? Demandez votre devis</h2>
+          </div>
           <form class="newsletter" aria-label="Newsletter">
             <label class="sr-only" for="newsletter-email">Votre e-mail</label>
             <input id="newsletter-email" type="email" placeholder="Votre e-mail" />

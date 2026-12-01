@@ -31,7 +31,16 @@
       ]
     },
     {
-      "source": "/favicon.svg",
+      "source": "/img/logo.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/batikub-logo.png",
       "headers": [
         {
           "key": "Cache-Control",
