@@ -42,41 +42,44 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cream: #121210;
-    --cream-2: #1a1916;
-    --cream-3: #23221e;
-    --cream-dark: #2c2a25;
-    --ink: #f4efe4;
-    --ink-soft: rgba(244, 239, 228, 0.68);
-    --accent: #f08a35;
-    --accent-hover: #ffa04f;
-    --accent-soft: rgba(240, 138, 53, 0.18);
-    --on-accent: #1a1208;
-    --glass: rgba(26, 25, 22, 0.62);
-    --liquid-glass-fill: rgba(40, 38, 34, 0.64);
-    --liquid-glass-fill-strong: rgba(28, 27, 24, 0.94);
-    --liquid-glass-border: rgba(255, 255, 255, 0.14);
-    --header-glass: rgba(28, 27, 24, 0.58);
-    --header-glass-scrolled: rgba(28, 27, 24, 0.72);
-    --nav-glass: rgba(40, 38, 34, 0.55);
-    --pill-glass: rgba(40, 38, 34, 0.55);
-    --hairline: rgba(255, 255, 255, 0.12);
-    --hairline-ink: rgba(255, 255, 255, 0.12);
-    --nav-hover: rgba(255, 255, 255, 0.08);
-    --nav-active: rgba(244, 239, 228, 0.92);
-    --btn-icon-bg: rgba(18, 18, 16, 0.28);
-    --watermark: rgba(244, 239, 228, 0.08);
-    --arch-well: #0c0c0b;
-    --footer-bg: #0c0c0b;
-    --footer-text: #f4efe4;
-    --footer-muted: rgba(244, 239, 228, 0.55);
-    --footer-faint: rgba(244, 239, 228, 0.12);
-    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    --body-glow: rgba(240, 138, 53, 0.12);
-    --img-filter: brightness(0.9) contrast(1.04);
-  }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #121210;
+  --cream-2: #1a1916;
+  --cream-3: #23221e;
+  --cream-dark: #2c2a25;
+  --ink: #f4efe4;
+  --ink-soft: rgba(244, 239, 228, 0.68);
+  --accent: #f08a35;
+  --accent-hover: #ffa04f;
+  --accent-soft: rgba(240, 138, 53, 0.18);
+  --on-accent: #1a1208;
+  --glass: rgba(26, 25, 22, 0.62);
+  --liquid-glass-fill: rgba(40, 38, 34, 0.64);
+  --liquid-glass-fill-strong: rgba(28, 27, 24, 0.94);
+  --liquid-glass-border: rgba(255, 255, 255, 0.14);
+  --header-glass: rgba(28, 27, 24, 0.58);
+  --header-glass-scrolled: rgba(28, 27, 24, 0.72);
+  --nav-glass: rgba(40, 38, 34, 0.55);
+  --pill-glass: rgba(40, 38, 34, 0.55);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-ink: rgba(255, 255, 255, 0.12);
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-active: rgba(244, 239, 228, 0.92);
+  --btn-icon-bg: rgba(18, 18, 16, 0.28);
+  --watermark: rgba(244, 239, 228, 0.08);
+  --arch-well: #0c0c0b;
+  --footer-bg: #0c0c0b;
+  --footer-text: #f4efe4;
+  --footer-muted: rgba(244, 239, 228, 0.55);
+  --footer-faint: rgba(244, 239, 228, 0.12);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --body-glow: rgba(240, 138, 53, 0.12);
+  --img-filter: brightness(0.9) contrast(1.04);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -359,10 +362,8 @@ body.has-custom-cursor .cursor {
   color: var(--cream);
 }
 
-@media (prefers-color-scheme: dark) {
-  .nav-list a.is-active {
-    color: var(--arch-well);
-  }
+html[data-theme="dark"] .nav-list a.is-active {
+  color: var(--arch-well);
 }
 
 .header-actions {
@@ -450,12 +451,53 @@ body.has-custom-cursor .cursor {
   color: var(--ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  .btn-dark:hover {
-    background: var(--ink);
-    color: var(--cream);
-    filter: brightness(0.92);
-  }
+html[data-theme="dark"] .btn-dark:hover {
+  background: var(--ink);
+  color: var(--cream);
+  filter: brightness(0.92);
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--nav-glass);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 0 var(--hairline);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+  background: var(--nav-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .icon-sun,
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 .btn-lg {

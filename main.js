@@ -19,6 +19,55 @@ const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 /* -------------------------------------------------------------------------- */
+/* Theme toggle (system default, explicit override)                           */
+/* -------------------------------------------------------------------------- */
+const THEME_KEY = "batikub-theme";
+const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+const systemTheme = () => (systemDarkQuery.matches ? "dark" : "light");
+
+const readStoredTheme = () => {
+  const stored = localStorage.getItem(THEME_KEY);
+  return stored === "light" || stored === "dark" ? stored : null;
+};
+
+const syncThemeControls = (theme) => {
+  const nextLabel =
+    theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre";
+  themeToggles.forEach((btn) => {
+    btn.setAttribute("aria-label", nextLabel);
+    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  });
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (metaTheme) {
+    metaTheme.setAttribute("content", theme === "dark" ? "#121210" : "#F6F1E4");
+  }
+};
+
+const applyTheme = (theme, { persist = false } = {}) => {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  if (persist) localStorage.setItem(THEME_KEY, next);
+  syncThemeControls(next);
+};
+
+applyTheme(readStoredTheme() || systemTheme());
+
+themeToggles.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(current === "dark" ? "light" : "dark", { persist: true });
+  });
+});
+
+systemDarkQuery.addEventListener("change", () => {
+  if (readStoredTheme()) return;
+  applyTheme(systemTheme());
+});
+
+/* -------------------------------------------------------------------------- */
 /* Lenis + GSAP                                                               */
 /* -------------------------------------------------------------------------- */
 let lenis = null;

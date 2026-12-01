@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F1E4" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F1E4" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121210" />
     <title>Bâtikub – Maçonnerie Générale à Le Petit-Quevilly</title>
@@ -36,6 +37,19 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (() => {
+        const key = "batikub-theme";
+        const stored = localStorage.getItem(key);
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
 
     <script type="application/ld+json">
       {
@@ -98,6 +112,21 @@
         </nav>
 
         <div class="header-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Activer le mode sombre"
+            title="Changer le thème"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
           <a class="btn btn-pill btn-dark" href="#contact" data-magnetic>
             Parlons-en
             <span class="btn-icon" aria-hidden="true">↗</span>
