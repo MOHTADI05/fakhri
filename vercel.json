@@ -1,5 +1,6 @@
 {
-  "buildCommand": "npm run build",
+  "installCommand": "rm -rf node_modules && npm install",
+  "buildCommand": "node ./scripts/build.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
@@ -12,16 +13,16 @@
       ]
     },
     {
-      "source": "/styles.css",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/app.js",
+      "source": "/img/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
