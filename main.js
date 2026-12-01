@@ -397,7 +397,7 @@ function initBeforeAfter() {
   const range = root.querySelector("[data-ba-range]");
   if (!beforeWrap || !handle || !beforeImg) return;
 
-  let value = 72;
+  let value = 50;
   let dragging = false;
   let scrollLocked = false;
 
@@ -418,7 +418,7 @@ function initBeforeAfter() {
   };
 
   syncFrameWidth();
-  setValue(72);
+  setValue(50);
 
   window.addEventListener("resize", () => {
     syncFrameWidth();
@@ -472,7 +472,7 @@ function initBeforeAfter() {
       scrub: 0.45,
       onUpdate: (self) => {
         if (dragging || scrollLocked) return;
-        setValue(72 - self.progress * 55, { fromScroll: true });
+        setValue(50 - self.progress * 38, { fromScroll: true });
       },
     });
   }
