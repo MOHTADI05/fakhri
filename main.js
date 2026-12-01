@@ -43,9 +43,24 @@ if (!prefersReduced) {
 /* -------------------------------------------------------------------------- */
 const header = document.getElementById("site-header");
 const navLinks = [...document.querySelectorAll("[data-nav]")];
-const sections = navLinks
-  .map((a) => document.querySelector(a.getAttribute("href")))
-  .filter(Boolean);
+
+const navHash = (href) => {
+  if (!href) return null;
+  const hashIndex = href.indexOf("#");
+  if (hashIndex === -1) return null;
+  const hash = href.slice(hashIndex);
+  return hash.length > 1 ? hash : null;
+};
+
+const sections = [
+  ...new Set(
+    navLinks
+      .map((a) => navHash(a.getAttribute("href")))
+      .filter(Boolean)
+      .map((hash) => document.querySelector(hash))
+      .filter(Boolean)
+  ),
+];
 
 ScrollTrigger.create({
   start: 24,
@@ -63,7 +78,8 @@ sections.forEach((section) => {
       if (!self.isActive) return;
       const id = `#${section.id}`;
       navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === id);
+        const linkHash = navHash(link.getAttribute("href"));
+        link.classList.toggle("is-active", linkHash === id);
       });
     },
   });
@@ -320,50 +336,116 @@ if (pulsePath) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Three.js (lazy-loaded)                                                     */
+/* Hero before / after compare                                                */
 /* -------------------------------------------------------------------------- */
-let sceneApi = {
-  reduced: true,
-  dispose() {},
-  setScrollProgress() {},
-  setPointer() {},
-  resize() {},
-};
-let disposeMini = null;
+function initBeforeAfter() {
+  const root = document.querySelector("[data-ba-compare]");
+  if (!root) return;
 
-async function initScene() {
-  const canvas = document.getElementById("hero-canvas");
-  const { createScene, createMiniBrickCanvas } = await import("./scene.js");
-  sceneApi = createScene(canvas);
-  disposeMini = createMiniBrickCanvas(document.getElementById("services-deco"));
+  const beforeWrap = root.querySelector("[data-ba-before]");
+  const beforeImg = root.querySelector(".ba-compare-before");
+  const handle = root.querySelector("[data-ba-handle]");
+  const range = root.querySelector("[data-ba-range]");
+  if (!beforeWrap || !handle || !beforeImg) return;
 
-  if (!sceneApi.reduced) {
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        const nx = (e.clientX / window.innerWidth) * 2 - 1;
-        const ny = (e.clientY / window.innerHeight) * 2 - 1;
-        sceneApi.setPointer(nx * 0.45, -ny * 0.35);
-      },
-      { passive: true }
-    );
+  let value = 72;
+  let dragging = false;
+  let scrollLocked = false;
 
+  const syncFrameWidth = () => {
+    root.style.setProperty("--ba-frame-w", `${root.clientWidth}px`);
+  };
+
+  const setValue = (pct, { fromScroll = false } = {}) => {
+    value = Math.max(4, Math.min(96, pct));
+    beforeWrap.style.width = `${value}%`;
+    handle.style.left = `${value}%`;
+    if (range && !fromScroll) range.value = String(Math.round(value));
+  };
+
+  const valueFromClientX = (clientX) => {
+    const rect = root.getBoundingClientRect();
+    return ((clientX - rect.left) / rect.width) * 100;
+  };
+
+  syncFrameWidth();
+  setValue(72);
+
+  window.addEventListener("resize", () => {
+    syncFrameWidth();
+    setValue(value);
+  });
+
+  const startDrag = (clientX) => {
+    dragging = true;
+    scrollLocked = true;
+    root.classList.add("is-dragging");
+    setValue(valueFromClientX(clientX));
+  };
+
+  const moveDrag = (clientX) => {
+    if (!dragging) return;
+    setValue(valueFromClientX(clientX));
+  };
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    root.classList.remove("is-dragging");
+    window.setTimeout(() => {
+      scrollLocked = false;
+    }, 900);
+  };
+
+  root.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    root.setPointerCapture?.(e.pointerId);
+    startDrag(e.clientX);
+  });
+
+  root.addEventListener("pointermove", (e) => moveDrag(e.clientX));
+  root.addEventListener("pointerup", endDrag);
+  root.addEventListener("pointercancel", endDrag);
+
+  range?.addEventListener("input", () => {
+    scrollLocked = true;
+    setValue(Number(range.value));
+    window.setTimeout(() => {
+      scrollLocked = false;
+    }, 900);
+  });
+
+  if (!prefersReduced) {
     ScrollTrigger.create({
       trigger: ".hero",
       start: "top top",
       end: "bottom top",
-      scrub: true,
-      onUpdate: (self) => sceneApi.setScrollProgress(self.progress),
+      scrub: 0.45,
+      onUpdate: (self) => {
+        if (dragging || scrollLocked) return;
+        setValue(72 - self.progress * 55, { fromScroll: true });
+      },
     });
+  }
+}
 
-    window.addEventListener("resize", () => sceneApi.resize(), { passive: true });
+initBeforeAfter();
+
+let disposeMini = null;
+async function initServicesDeco() {
+  if (document.body.classList.contains("page-projets")) return;
+  try {
+    const { createMiniBrickCanvas } = await import("./scene.js");
+    disposeMini = createMiniBrickCanvas(document.getElementById("services-deco"));
+  } catch {
+    /* ignore */
   }
 }
 
 if ("requestIdleCallback" in window) {
-  requestIdleCallback(() => initScene(), { timeout: 1200 });
+  requestIdleCallback(() => initServicesDeco(), { timeout: 1500 });
 } else {
-  setTimeout(initScene, 200);
+  setTimeout(initServicesDeco, 400);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -371,19 +453,22 @@ if ("requestIdleCallback" in window) {
 /* -------------------------------------------------------------------------- */
 const reviews = [
   {
-    text: "Un travail soigné, des délais tenus et une équipe à l'écoute. Notre extension a été livrée dans les règles de l'art.",
+    text: "Un travail soigné, des délais tenus et une équipe à l'écoute. Notre salle d'eau carrelée est impeccable.",
     name: "Marie L.",
-    photo: "/assets/client-1.svg",
+    photo: "/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg",
+    alt: "Carrelage réalisé pour Marie L.",
   },
   {
-    text: "Devis clair, chantier propre, finitions impeccables. Bâtikub a rénové notre façade avec un vrai sens du détail.",
+    text: "Devis clair, chantier propre, finitions impeccables. Le sol de notre véranda est magnifique.",
     name: "Jean-Pierre D.",
-    photo: "/assets/placeholder.svg",
+    photo: "/img/4c162399-8acc-4511-bb38-1969e22d4273.jpg",
+    alt: "Sol réalisé pour Jean-Pierre D.",
   },
   {
-    text: "Accompagnement du premier rendez-vous jusqu'à la réception. On recommande sans hésiter pour le gros œuvre.",
+    text: "Accompagnement du premier rendez-vous jusqu'à la réception. Aménagement sur mesure au top.",
     name: "Sophie M.",
-    photo: "/assets/artisan.svg",
+    photo: "/img/176cda88-3c1a-4ec1-ae7e-1e8be6ce548c.jpg",
+    alt: "Aménagement réalisé pour Sophie M.",
   },
 ];
 
@@ -405,7 +490,7 @@ function renderReview(i) {
     }
     if (reviewPhoto) {
       reviewPhoto.src = r.photo;
-      reviewPhoto.alt = `Portrait de ${r.name} — emplacement photo détourée`;
+      reviewPhoto.alt = r.alt || `Chantier réalisé pour ${r.name}`;
     }
   };
 
@@ -553,7 +638,6 @@ document.querySelector(".newsletter")?.addEventListener("submit", (e) => {
 
 /* Cleanup on page hide */
 window.addEventListener("pagehide", () => {
-  sceneApi.dispose?.();
   disposeMini?.();
   lenis?.destroy();
   ScrollTrigger.getAll().forEach((t) => t.kill());

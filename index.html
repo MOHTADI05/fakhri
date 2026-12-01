@@ -91,7 +91,7 @@
             <li><a href="#accueil" class="is-active" data-nav>Accueil</a></li>
             <li><a href="#services" data-nav>Services</a></li>
             <li><a href="#apropos" data-nav>À propos</a></li>
-            <li><a href="#realisations" data-nav>Réalisations</a></li>
+            <li><a href="./projets.html" data-nav>Réalisations</a></li>
             <li><a href="#avis" data-nav>Avis</a></li>
           </ul>
         </nav>
@@ -160,24 +160,57 @@
           </div>
 
           <div class="hero-stage">
-            <div class="hero-arch" aria-hidden="true">
+            <div class="hero-arch">
               <div class="hero-arch-shell">
                 <div class="hero-arch-inner">
-                  <div class="hero-arch-floor"></div>
-                  <svg class="hero-curves" viewBox="0 0 520 640" preserveAspectRatio="none">
-                    <path d="M40 80 C180 40 340 120 480 60" fill="none" stroke="#E8741E" stroke-width="1.2" opacity="0.4" />
-                    <path d="M20 200 C160 140 360 220 500 160" fill="none" stroke="#E8741E" stroke-width="1" opacity="0.22" />
-                    <path d="M60 520 C200 460 320 560 460 480" fill="none" stroke="#E8741E" stroke-width="1.1" opacity="0.3" />
-                  </svg>
-                  <img
-                    class="hero-fallback"
-                    src="/assets/hero-house.svg"
-                    alt="Illustration d'une maison en maçonnerie Bâtikub"
-                    width="800"
-                    height="900"
-                    decoding="async"
-                  />
-                  <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+                  <div
+                    class="ba-compare"
+                    data-ba-compare
+                    role="group"
+                    aria-label="Comparaison avant / après chantier"
+                  >
+                    <img
+                      class="ba-compare-after"
+                      src="/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg"
+                      alt="Après — carrelage et finitions terminés"
+                      width="1200"
+                      height="1500"
+                      decoding="async"
+                    />
+                    <div class="ba-compare-before-wrap" data-ba-before>
+                      <img
+                        class="ba-compare-before"
+                        src="/img/910af8e3-8f06-4212-b888-1f82117c603b.jpg"
+                        alt="Avant — enduits et préparation du chantier"
+                        width="1200"
+                        height="1500"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                    <div class="ba-compare-handle" data-ba-handle>
+                      <span class="ba-compare-line" aria-hidden="true"></span>
+                      <button
+                        type="button"
+                        class="ba-compare-knob"
+                        aria-label="Faire glisser pour comparer avant et après"
+                        data-ba-knob
+                      >
+                        ⇄
+                      </button>
+                    </div>
+                    <span class="ba-compare-label ba-compare-label-before">Avant</span>
+                    <span class="ba-compare-label ba-compare-label-after">Après</span>
+                    <input
+                      class="ba-compare-range sr-only"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="72"
+                      aria-label="Position de la comparaison avant / après"
+                      data-ba-range
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -221,44 +254,74 @@
           <ul class="arch-grid">
             <li class="arch-card" style="--i: 0">
               <div class="arch-card-inner">
-                <h3>Gros œuvre</h3>
-                <p>Fondations, murs, dalles et ouvrages en béton pour porter durablement le bâtiment.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/0319ddaf-da4e-473f-b990-8aeeddb9ce33.jpg" alt="Mur en parpaings — gros œuvre" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Gros œuvre</h3>
+                  <p>Fondations, murs, dalles et ouvrages en béton pour porter durablement le bâtiment.</p>
+                  <a class="link-arrow" href="./projets.html#structure">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
             <li class="arch-card" style="--i: 1">
               <div class="arch-card-inner">
-                <h3>Maçonnerie</h3>
-                <p>Construction, extension, murets, clôtures et terrasses — l'enveloppe de la maison.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/00aea06b-b3d3-49eb-b5ca-bb5babb34795.jpg" alt="Annexe maçonnée — maçonnerie" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Maçonnerie</h3>
+                  <p>Construction, extension, murets, clôtures et terrasses — l'enveloppe de la maison.</p>
+                  <a class="link-arrow" href="./projets.html#maconnerie">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
             <li class="arch-card" style="--i: 2">
               <div class="arch-card-inner">
-                <h3>Rénovation</h3>
-                <p>Réhabilitation et mise aux normes pour donner une seconde vie à l'existant.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/74f322e9-e4a4-43d9-a1e6-7a9beed78b81.jpg" alt="Rénovation intérieure en cours" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Rénovation</h3>
+                  <p>Réhabilitation et mise aux normes pour donner une seconde vie à l'existant.</p>
+                  <a class="link-arrow" href="./projets.html#renovation">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
             <li class="arch-card" style="--i: 3">
               <div class="arch-card-inner">
-                <h3>Enduits</h3>
-                <p>Enduits intérieurs et extérieurs, lissage et rejointoiement soignés.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/910af8e3-8f06-4212-b888-1f82117c603b.jpg" alt="Enduits et plaques de plâtre" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Enduits</h3>
+                  <p>Enduits intérieurs et extérieurs, lissage et rejointoiement soignés.</p>
+                  <a class="link-arrow" href="./projets.html#enduits">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
             <li class="arch-card" style="--i: 4">
               <div class="arch-card-inner">
-                <h3>Carrelage</h3>
-                <p>Pose de carrelage, faïence et mosaïque au sol comme au mur.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg" alt="Carrelage grand format" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Carrelage</h3>
+                  <p>Pose de carrelage, faïence et mosaïque au sol comme au mur.</p>
+                  <a class="link-arrow" href="./projets.html#carrelage">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
             <li class="arch-card" style="--i: 5">
               <div class="arch-card-inner">
-                <h3>Peinture</h3>
-                <p>Peinture intérieure et extérieure pour clore le chantier dans les règles.</p>
-                <a class="link-arrow" href="#contact">En savoir plus <span aria-hidden="true">↗</span></a>
+                <div class="arch-card-media">
+                  <img src="/img/4c162399-8acc-4511-bb38-1969e22d4273.jpg" alt="Finitions et sols" width="640" height="800" loading="lazy" />
+                </div>
+                <div class="arch-card-glass">
+                  <h3>Peinture</h3>
+                  <p>Peinture intérieure et extérieure pour clore le chantier dans les règles.</p>
+                  <a class="link-arrow" href="./projets.html#finitions">Voir les chantiers <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </li>
           </ul>
@@ -304,8 +367,8 @@
             <div class="about-shape" aria-hidden="true"></div>
             <div class="about-frame reveal-mask">
               <img
-                src="/assets/team.svg"
-                alt="Équipe Bâtikub en tenue de chantier — emplacement photo détourée"
+                src="/img/0319ddaf-da4e-473f-b990-8aeeddb9ce33.jpg"
+                alt="Chantier Bâtikub — maçonnerie en cours"
                 width="560"
                 height="700"
                 loading="lazy"
@@ -327,25 +390,37 @@
               </h2>
             </div>
             <p class="section-aside">
-              Remplacez ces emplacements par vos photos de chantier détourées
-              (<code>/assets/works-*.png</code>.
+              Une sélection de chantiers récents — galerie complète sur la page réalisations.
             </p>
           </header>
 
           <ul class="works-grid">
             <li class="work-card reveal-mask">
-              <img src="/assets/chantier-1.svg" alt="Chantier gros œuvre — emplacement" width="400" height="400" loading="lazy" />
-              <span>Gros œuvre</span>
+              <a href="./projets.html#carrelage">
+                <img src="/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg" alt="Carrelage salle d'eau" width="640" height="640" loading="lazy" />
+                <span>Carrelage</span>
+              </a>
             </li>
             <li class="work-card reveal-mask">
-              <img src="/assets/chantier-2.svg" alt="Maçonnerie — emplacement" width="400" height="400" loading="lazy" />
-              <span>Maçonnerie</span>
+              <a href="./projets.html#amenagement">
+                <img src="/img/176cda88-3c1a-4ec1-ae7e-1e8be6ce548c.jpg" alt="Aménagement sur mesure" width="640" height="640" loading="lazy" />
+                <span>Aménagement</span>
+              </a>
             </li>
             <li class="work-card reveal-mask">
-              <img src="/assets/chantier-3.svg" alt="Rénovation — emplacement" width="400" height="400" loading="lazy" />
-              <span>Rénovation</span>
+              <a href="./projets.html#sol">
+                <img src="/img/4c162399-8acc-4511-bb38-1969e22d4273.jpg" alt="Pose de sol" width="640" height="640" loading="lazy" />
+                <span>Sols</span>
+              </a>
             </li>
           </ul>
+
+          <div class="section-cta">
+            <a class="btn btn-pill btn-dark" href="./projets.html" data-magnetic>
+              Voir tous les projets
+              <span class="btn-icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -369,8 +444,8 @@
             <div class="review-visual reveal-mask">
               <img
                 id="review-photo"
-                src="/assets/client-1.svg"
-                alt="Portrait client — emplacement photo détourée"
+                src="/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg"
+                alt="Chantier client — carrelage terminé"
                 width="420"
                 height="520"
                 loading="lazy"
@@ -422,9 +497,9 @@
                 />
               </svg>
               <div class="pulse-bubbles">
-                <img class="pulse-bubble" src="/assets/chantier-1.svg" alt="" width="56" height="56" style="--t: 0.15" />
-                <img class="pulse-bubble" src="/assets/chantier-2.svg" alt="" width="56" height="56" style="--t: 0.45" />
-                <img class="pulse-bubble" src="/assets/chantier-3.svg" alt="" width="56" height="56" style="--t: 0.75" />
+                <img class="pulse-bubble" src="/img/58f1418a-2a4d-49ee-a450-639f189670f1.jpg" alt="" width="56" height="56" style="--t: 0.15" />
+                <img class="pulse-bubble" src="/img/0319ddaf-da4e-473f-b990-8aeeddb9ce33.jpg" alt="" width="56" height="56" style="--t: 0.45" />
+                <img class="pulse-bubble" src="/img/176cda88-3c1a-4ec1-ae7e-1e8be6ce548c.jpg" alt="" width="56" height="56" style="--t: 0.75" />
               </div>
             </div>
           </div>
@@ -436,8 +511,8 @@
         <div class="wrap contact-grid">
           <figure class="contact-photo reveal-mask">
             <img
-              src="/assets/artisan.svg"
-              alt="Artisan ou chef de chantier Bâtikub — emplacement photo verticale"
+              src="/img/00aea06b-b3d3-49eb-b5ca-bb5babb34795.jpg"
+              alt="Ouvrage de maçonnerie Bâtikub"
               width="480"
               height="680"
               loading="lazy"
@@ -516,6 +591,7 @@
               <li><a href="#accueil">Accueil</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#apropos">À propos</a></li>
+              <li><a href="./projets.html">Réalisations</a></li>
               <li><a href="#avis">Avis</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
